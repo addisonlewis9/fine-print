@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Fine Print \u2022 Privacy Scanner",
+  "version": "2.0.0",
+  "description": "Review privacy and terms disclosures, recipients and retention with quotes from the site's policies.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scan this site's policies",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; img-src 'self' data:; frame-src 'none'; style-src 'self'; base-uri 'none'"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "minimum_chrome_version": "102"
+}

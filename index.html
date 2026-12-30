@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fine Print · Interactive Chrome preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e1e8df;color:#163c35;font:16px/1.5 system-ui}main{max-width:1100px;margin:4vh auto;padding:20px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}a{color:inherit}b{letter-spacing:1.5px;font: bold 12px monospace}article{border:1px solid #9ba9a6;border-radius:18px;overflow:hidden;box-shadow:0 20px 70px #133e3924;background:white}nav{background:#f3f5f6;padding:12px;border-bottom:1px solid #d7dcdf}nav span{background:#e4e9ed;flex:1;border-radius:30px;padding:7px 18px;color:#45565e;font-size:14px}button{border:none;border-radius:12px;padding:10px 18px;font:bold 14px system-ui;cursor:pointer;background:#153f35;color:white}button:hover{background:#326556}section{position:relative;min-height:625px;background:#fffdf8}aside{padding:6% 4%;max-width:min(570px,59%)}h1{font:clamp(34px,4vw,56px)/1.06 Georgia;letter-spacing:-1px;margin:20px 0}p{color:#4b625e}iframe{position:absolute;right:14px;top:8px;border:0;border-radius:14px;width:390px;max-width:100%;height:575px;box-shadow:0 12px 44px #052a3040;background:white}select{padding:10px;border:1px solid #879b91;border-radius:10px;background:white;font:inherit;color:inherit;max-width:100%}blockquote{margin:20px 0;padding-left:16px;border-left:3px solid #82a894;font:18px/1.5 Georgia}footer{font-size:13px;padding:14px 0} @media(max-width:960px){section{display:flex;flex-direction:column;align-items:center;padding:12px}aside{max-width:100%;padding:10px}iframe{position:static;order:-1}nav span{padding:7px}main{padding:8px;margin:0}nav b{display:none}}
+@media(max-width:960px){section{padding-bottom:380px}iframe{position:absolute;right:0;top:0}} </style>
+<main><header><b>FINE PRINT　/　EXTENSION PREVIEW</b><a href="popup.html">Paste your own policy ↗</a></header>
+<article><nav><b>● ● ●</b><span id="domain"></span><button id="toggle" aria-expanded="false" aria-controls="popup">F.　Fine Print</button></nav>
+<section id="stage"><aside><b>FICTIONAL WEBSITE</b><h1 id="title"></h1><p>Choose a site, then open the corner badge. Simulate a resource load to see the count change.</p>
+<select id="site" aria-label="Example policy"><option>Shopping · Ad sharing</option><option>Notes · Limited sharing</option><option>Travel · Missing policy</option></select>
+<blockquote id="quote"></blockquote><div class="row"><button id="load">Simulate load</button><button id="reset">Replay alert</button></div></aside><iframe hidden style="z-index:2147483647" id="popup" title="Fine Print popup" src="popup.html"></iframe></section></article>
+<footer>Real widget with fictional prompts, policies and resource loads. <a href="Fine-Print.zip" download>Download extension ZIP</a> · <a href="privacy.html">Privacy</a></footer></main>
+<script src="corner.js"></script><script>
+const get=id=>document.getElementById(id),frame=get('popup')
+const cases=[['market.example','Shopping privacy policy','We may share your purchase history and device identifiers with advertising partners for targeted advertising. Payment processors receive your billing information. We retain account records for 12 months. You can opt out of personalized ads.'],['notes.example','Notes privacy policy','We do not sell personal information. We store notes for 30 days after account closure. You may request account deletion.'],['travel.example','Travel booking','']]
+let widget,n=0
+function update(){
+ const i=get('site').selectedIndex
+ const [host,title,text]=cases[i]
+ get('domain').textContent=host;get('title').textContent=title;get('quote').textContent=text||'No readable privacy notice or terms were found.'
+ frame.contentWindow.postMessage({host,text},location.origin)
+ frame.hidden=true;get('toggle').setAttribute('aria-expanded','false')
+ widget?.destroy();n=0
+ widget=previewFinePrint(get('stage'),{host,text,hosts:[['ads.example','images.example','ads.example'],['fonts.example'],[]][i],prompt:['We use cookies to share purchase history with advertising partners. Accept all cookies?','By continuing you agree to the Terms of Service.','I accept the booking terms and privacy policy.'][i]})
+}
+frame.onload=update
+get('site').onchange=get('reset').onclick=update
+get('load').onclick=()=>widget.load(['media.example','metrics.example','images.example'][n++%3])
+get('toggle').onclick=()=>{frame.hidden=!frame.hidden;get('toggle').setAttribute('aria-expanded',String(!frame.hidden))}
+update()
+</script></html>
